@@ -1,50 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { testimonials } from '../../data/testimonials';
+import { CardShell } from '../ui/CardShell';
+import { SectionHeader } from '../ui/SectionHeader';
 
 export const Testimonials: React.FC = () => {
   const { ref, inView } = useScrollAnimation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-  const testimonials = [
-    {
-      id: '1',
-      name: 'Sarah Johnson',
-      position: 'Product Manager',
-      company: 'TechCorp',
-      testimonial: 'Alex delivered an exceptional e-commerce platform that exceeded our expectations. His attention to detail and technical expertise made the entire process smooth and efficient.',
-      rating: 5,
-      photoUrl: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=150'
-    },
-    {
-      id: '2',
-      name: 'Michael Chen',
-      position: 'CTO',
-      company: 'StartupXYZ',
-      testimonial: 'Working with Alex was a game-changer for our startup. He built a scalable architecture that handles our growing user base beautifully. Highly recommended!',
-      rating: 5,
-      photoUrl: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=150'
-    },
-    {
-      id: '3',
-      name: 'Emily Rodriguez',
-      position: 'Marketing Director',
-      company: 'Growth Agency',
-      testimonial: 'Alex created a stunning portfolio website that perfectly represents our brand. The design is modern, responsive, and the performance is outstanding.',
-      rating: 5,
-      photoUrl: 'https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg?auto=compress&cs=tinysrgb&w=150'
-    },
-    {
-      id: '4',
-      name: 'David Kim',
-      position: 'Founder',
-      company: 'InnovateLab',
-      testimonial: 'The IoT dashboard Alex developed for us is incredibly intuitive and powerful. He understood our complex requirements and delivered a solution that works flawlessly.',
-      rating: 5,
-      photoUrl: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=150'
-    }
-  ];
 
   // Auto-rotate testimonials
   useEffect(() => {
@@ -55,7 +19,7 @@ export const Testimonials: React.FC = () => {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying, testimonials.length]);
+  }, [isAutoPlaying]);
 
   const nextTestimonial = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
@@ -84,19 +48,18 @@ export const Testimonials: React.FC = () => {
           <div className={`text-center mb-16 transition-all duration-1000 ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}>
-            <h2 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
-              What Clients Say
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Don't just take my word for it - here's what my clients have to say
-            </p>
+            <SectionHeader
+              title="What Clients Say"
+              subtitle="Don't just take my word for it — here's what my clients have to say"
+              className="mb-0"
+            />
           </div>
 
           {/* Testimonials Carousel */}
           <div className={`relative transition-all duration-1000 delay-200 ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}>
-            <div className="glass-card p-8 md:p-12 relative overflow-hidden">
+            <CardShell className="p-8 md:p-12 relative overflow-hidden">
               <Quote className="absolute top-8 left-8 w-16 h-16 text-blue-500/20" />
               
               <div className="relative z-10">
@@ -113,7 +76,11 @@ export const Testimonials: React.FC = () => {
                     <img
                       src={testimonials[currentIndex].photoUrl}
                       alt={testimonials[currentIndex].name}
+                      width={150}
+                      height={150}
                       className="w-16 h-16 rounded-full object-cover border-4 border-blue-500/20"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="text-left">
                       <h4 className="text-lg font-bold text-gray-800 dark:text-gray-200">
@@ -129,7 +96,7 @@ export const Testimonials: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </CardShell>
 
             {/* Navigation Buttons */}
             <button

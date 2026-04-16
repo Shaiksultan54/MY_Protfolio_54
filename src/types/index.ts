@@ -1,14 +1,22 @@
+export type ProjectCategory = 'web' | 'desktop' | 'mobile' | 'ai';
+export type ProjectStatus = 'complete' | 'progress';
+
 export interface Project {
   id: string;
   title: string;
   emoji: string;
   description: string;
   techStack: string[];
-  category: 'web' | 'mobile' | 'devops' | 'iot';
-  status: 'complete' | 'progress';
+  category: ProjectCategory;
+  status: ProjectStatus;
   githubUrl?: string;
-  liveUrl?: string;
+  liveUrl?: string | null;
   imageUrl: string;
+}
+
+export interface ProjectCategoryFilter {
+  id: 'all' | ProjectCategory;
+  label: string;
 }
 
 export interface Experience {
@@ -22,12 +30,20 @@ export interface Experience {
   achievements: string[];
 }
 
+export type SkillCategory = 'all' | 'frontend' | 'backend' | 'database';
+
 export interface Skill {
   name: string;
-  category: 'frontend' | 'backend' | 'devops' | 'cloud' | 'database';
+  category: Exclude<SkillCategory, 'all'>;
   proficiency: number;
-  yearsOfExperience: number;
+  years: number;
   icon: string;
+}
+
+export interface SkillCategoryFilter {
+  id: SkillCategory;
+  label: string;
+  icon: 'Code2' | 'MonitorSmartphone' | 'Server' | 'Database';
 }
 
 export interface Service {
@@ -35,7 +51,33 @@ export interface Service {
   title: string;
   description: string;
   technologies: string[];
-  icon: string;
+  icon: 'Code' | 'Monitor' | 'Smartphone' | 'Brain';
+  color: 'blue' | 'purple' | 'green' | 'orange';
+  projects: string[];
+}
+
+export interface Achievement {
+  icon: 'Code2' | 'Award' | 'Coffee' | 'Target';
+  label: string;
+  value: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: 'github' | 'linkedin' | 'twitter' | 'mail';
+}
+
+export interface QuickLink {
+  name: string;
+  href: string;
+}
+
+export interface ContactInfoItem {
+  type: 'email' | 'phone' | 'location';
+  label: string;
+  value: string;
+  href: string;
 }
 
 export interface BlogPost {

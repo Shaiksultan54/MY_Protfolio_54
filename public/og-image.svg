@@ -1,0 +1,30 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shaik Sultan portfolio preview image">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A" />
+      <stop offset="0.5" stop-color="#0E7490" />
+      <stop offset="1" stop-color="#6D28D9" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#22D3EE" />
+      <stop offset="1" stop-color="#A78BFA" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="1040" cy="120" r="140" fill="#22D3EE" fill-opacity="0.16" />
+  <circle cx="1080" cy="560" r="220" fill="#A855F7" fill-opacity="0.14" />
+  <circle cx="120" cy="80" r="120" fill="#38BDF8" fill-opacity="0.1" />
+
+  <rect x="84" y="80" width="240" height="240" rx="28" fill="#0B1120" fill-opacity="0.82" stroke="url(#accent)" stroke-width="3" />
+  <text x="158" y="230" fill="white" font-size="92" font-family="Inter, Arial, sans-serif" font-weight="800">SK</text>
+
+  <text x="380" y="220" fill="white" font-size="66" font-family="Inter, Arial, sans-serif" font-weight="800">Shaik Sultan</text>
+  <text x="380" y="300" fill="#D1D5DB" font-size="38" font-family="Inter, Arial, sans-serif" font-weight="600">Full Stack Developer &amp; DevOps Engineer</text>
+  <text x="380" y="370" fill="#E5E7EB" font-size="28" font-family="Inter, Arial, sans-serif">
+    Building scalable products with modern web and cloud technologies.
+  </text>
+
+  <rect x="380" y="425" width="410" height="66" rx="20" fill="url(#accent)" />
+  <text x="430" y="468" fill="#0B1020" font-size="30" font-family="Inter, Arial, sans-serif" font-weight="700">shaiksultan.dev</text>
+</svg>

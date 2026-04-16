@@ -1,64 +1,12 @@
 import React from 'react';
 import { Clock, Eye, Heart, MessageCircle, ArrowRight } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { blogPosts } from '../../data/blog';
+import { CardShell } from '../ui/CardShell';
+import { SectionHeader } from '../ui/SectionHeader';
 
 export const Blog: React.FC = () => {
   const { ref, inView } = useScrollAnimation();
-
-  const blogPosts = [
-    {
-      id: '1',
-      title: 'Building Scalable React Applications',
-      category: 'Frontend',
-      preview: 'Learn best practices for structuring React applications that can grow with your team and user base.',
-      readTime: 8,
-      imageUrl: 'https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=600',
-      engagementMetrics: {
-        likes: 234,
-        views: 1520,
-        comments: 42
-      }
-    },
-    {
-      id: '2',
-      title: 'DevOps Best Practices with Docker',
-      category: 'DevOps',
-      preview: 'Complete guide to containerization and deployment strategies for modern web applications.',
-      readTime: 12,
-      imageUrl: 'https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&cs=tinysrgb&w=600',
-      engagementMetrics: {
-        likes: 189,
-        views: 980,
-        comments: 28
-      }
-    },
-    {
-      id: '3',
-      title: 'Cloud Architecture Patterns',
-      category: 'Cloud',
-      preview: 'Explore common cloud architecture patterns and when to use them for maximum efficiency.',
-      readTime: 15,
-      imageUrl: 'https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=600',
-      engagementMetrics: {
-        likes: 312,
-        views: 2100,
-        comments: 56
-      }
-    },
-    {
-      id: '4',
-      title: 'Modern JavaScript Features',
-      category: 'JavaScript',
-      preview: 'Stay up-to-date with the latest JavaScript features and how they can improve your code.',
-      readTime: 6,
-      imageUrl: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600',
-      engagementMetrics: {
-        likes: 156,
-        views: 850,
-        comments: 23
-      }
-    }
-  ];
 
   const getCategoryColor = (category: string) => {
     const colors = {
@@ -78,12 +26,11 @@ export const Blog: React.FC = () => {
           <div className={`text-center mb-16 transition-all duration-1000 ${
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}>
-            <h2 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
-              Latest Blog Posts
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Thoughts, tutorials, and insights from my development journey
-            </p>
+            <SectionHeader
+              title="Latest Blog Posts"
+              subtitle="Thoughts, tutorials, and insights from my development journey"
+              className="mb-0"
+            />
           </div>
 
           {/* Blog Grid */}
@@ -91,17 +38,21 @@ export const Blog: React.FC = () => {
             {blogPosts.map((post, index) => (
               <article
                 key={post.id}
-                className={`glass-card overflow-hidden hover:scale-105 transition-all duration-500 group ${
+                className={`overflow-hidden hover:scale-[1.02] transition-all duration-500 group ${
                   inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}
                 style={{ transitionDelay: `${index * 150}ms` }}
               >
+                <CardShell className="overflow-hidden">
                 <div className="relative">
                   <img
                     src={post.imageUrl}
                     alt={post.title}
+                    width={600}
+                    height={280}
                     className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute top-4 left-4">
                     <span className={`px-3 py-1 rounded-full text-sm font-medium ${getCategoryColor(post.category)}`}>
@@ -146,6 +97,7 @@ export const Blog: React.FC = () => {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
+                </CardShell>
               </article>
             ))}
           </div>
@@ -155,10 +107,10 @@ export const Blog: React.FC = () => {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}>
             <a
-              href="#"
+              href="#contact"
               className="inline-flex items-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 rounded-full hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
             >
-              View All Posts
+              Discuss With Me
               <ArrowRight className="ml-2 w-5 h-5" />
             </a>
           </div>
